@@ -2,30 +2,26 @@
 
 English | [中文](README.zh.md)
 
-This component connects UniRTOS applications on the Quectel EG800ZCN_LG to QuecThing over MQTT with TLS. The [companion demo](https://github.com/UniRTOS/unirtos-quecthing-demo) shows how to connect a device, report properties and send GNSS data.
+Connect UniRTOS applications on EG800ZCN_LG to QuecThing.
 
 ## Use the component
 
-Clone the component and demo side by side. Follow the [demo setup instructions](https://github.com/UniRTOS/unirtos-quecthing-demo#build-on-windows) to prepare the SDK and configure your cloud product.
+For a ready-to-build example, follow the [demo instructions](https://github.com/UniRTOS/unirtos-quecthing-demo#build-on-windows).
 
-For your own application, use the SDK and component dependency entries from the demo's `env_config.json`. Link the component to your application target in CMake.
+To add QuecThing to your application, use the SDK and component dependencies from the demo's `env_config.json`, then link the component in your application's `CMakeLists.txt`.
 
 ```cmake
 target_link_libraries(${target} PRIVATE unirtos-quecthing)
 ```
 
-Include `Ql_iotApi.h` to call the API. Run the following commands in the prepared application directory.
+Include the API header in your code. The `examples/` directory contains API usage examples.
 
-```powershell
-unirtos-cli env-setup
-unirtos-cli build
+```c
+#include "Ql_iotApi.h"
 ```
 
-## Repository layout
+After completing the demo's environment setup, build from your application directory.
 
-| Path | Purpose |
-| --- | --- |
-| `include/` | Public QuecThing headers for applications. |
-| `prebuilt/EG800ZCN_LG/` | CMake links the QuecThing library for this module automatically. |
-| `tls/` | TLS and socket support for the connection to QuecThing. |
-| `examples/` | Reference C code for using the QuecThing API. The runnable board application is in the companion demo. |
+```powershell
+unirtos-cli build
+```

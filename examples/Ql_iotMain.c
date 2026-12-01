@@ -52,7 +52,7 @@ void Ql_iotTtlvHandle(const void *ttlvHead)
             {
                 qint64_t num;
                 Ql_iotTtlvNodeGetInt(node, &num);
-                printf("model(int) id:%d data:%ld\r\n", id, num);
+                printf("model(int) id:%d data:%lld\r\n", id, (long long)num);
                 break;
             }
             case QIOT_DPDATA_TYPE_FLOAT:

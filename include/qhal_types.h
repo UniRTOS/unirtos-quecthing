@@ -1,5 +1,6 @@
 #ifndef __QHAL_TYPES_H__
 #define __QHAL_TYPES_H__
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdarg.h>
 #include <string.h>
