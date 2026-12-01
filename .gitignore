@@ -1,0 +1,13 @@
+/build/
+/_build/
+/qos_build/
+__pycache__/
+*.pyc
+*.o
+*.obj
+*.elf
+*.map
+*.hbinpkg
+*.log
+*.a
+!prebuilt/EG800ZCN_LG/libqth_sdk.a
