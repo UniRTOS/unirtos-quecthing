@@ -6,27 +6,7 @@
 
 本组件为 EG800ZCN_LG 的 UniRTOS 应用提供移远物联网平台接入能力，包括设备认证、云端连接、物模型上报、云端下行和定位上报。仓库包含 QuecThing API 头文件、预编译 SDK 库及 TLS 适配代码。
 
-组件需要由应用工程引用。首次使用建议运行配套 [QuecThing Demo](https://github.com/UniRTOS/unirtos-quecthing-demo/blob/main/README.zh.md)，它已完成组件接入，并提供模拟温湿度、光照、云端控制和板载 GNSS 示例。
-
-## 运行配套 Demo
-
-按 [UniRTOS 快速上手](https://www.quectel.com.cn/unirtos/docs?docs_page=%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.html) 安装开发环境。在存放工程的文件夹打开 PowerShell，执行：
-
-```powershell
-unirtos-cli new -r unirtos-quecthing-demo -v 0.1.0
-cd unirtos-quecthing-demo-0.1.0
-unirtos-cli env-setup
-```
-
-CLI 会根据 Demo 的 `env_config.json` 下载 SDK 1.0.7 和本组件 0.1.0。组件默认位于 `C:\Users\<用户名>\.unirtos\libraries\unirtos-quecthing\v0.1.0`。
-
-打开 Demo 的 `config/quecthing_config.h`，填写产品的 PK、PS；将 `config/eg800z_sensor.json` 导入并发布到对应云端产品。随后在 Demo 目录执行：
-
-```powershell
-unirtos-cli build
-```
-
-固件位于 `qos_build/release/quecthing_quecaudio_gnss_demo/at_command.hbinpkg`。硬件连接、云端创建产品和烧录验证见 [Demo 中文说明](https://github.com/UniRTOS/unirtos-quecthing-demo/blob/main/README.zh.md)。直接运行或修改 Demo 时，组件依赖和 CMake 链接已经配置好，无需再添加。
+组件通过应用工程的 `env_config.json` 声明，由 CLI 下载并参与应用构建。下面先说明如何接入自己的应用；需要完整的模拟温湿度、光照、云端控制和板载 GNSS 示例时，再运行配套 Demo。
 
 ## 接入自己的应用
 
@@ -54,7 +34,9 @@ unirtos-cli build
 
 ### 2. 在应用的 CMake 中链接组件
 
-打开应用根目录的 `CMakeLists.txt`，在创建应用目标的 `add_library(...)` 后面添加 `target_link_libraries(...)`。例如，现有目标名为 `my_app`，源码为 `src/app_main.c`：
+使用 UniRTOS CLI 1.0.20 的 `unirtos-cli new <工程名>` 创建的新工程，模板会自动链接 `env_config.json` 中声明的组件，保留生成的 `CMakeLists.txt` 即可。配套 Demo 也已配置链接，无需重复添加。
+
+如果已有工程使用自定义 CMake，且没有自动链接外部组件，在应用根目录的 `CMakeLists.txt` 中，找到创建应用目标的 `add_library(...)`，在后面添加 `target_link_libraries(...)`。例如，现有目标名为 `my_app`，源码为 `src/app_main.c`：
 
 ```cmake
 add_library(my_app STATIC src/app_main.c)
@@ -83,6 +65,26 @@ target_link_libraries(my_app PRIVATE unirtos-quecthing)
 上述函数位于 Demo 的 `src/quecthing_app.c`。产品参数在 Demo 的 `config/quecthing_config.h` 中填写。组件的 `include/qhal_sdk_config.h` 声明 SDK 功能开关，运行 Demo 时无需在这个头文件填写产品凭据。
 
 完成接入后，在自己的应用目录执行 `unirtos-cli build`。如果调整了 SDK 或组件版本，先重新执行 `unirtos-cli env-setup`，再执行 `unirtos-cli clean` 和 `unirtos-cli build`。
+
+## 运行配套 Demo
+
+按 [UniRTOS 快速上手](https://www.quectel.com.cn/unirtos/docs?docs_page=%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.html) 安装开发环境。在存放工程的文件夹打开 PowerShell，执行：
+
+```powershell
+unirtos-cli new -r unirtos-quecthing-demo -v 0.1.0
+cd unirtos-quecthing-demo-0.1.0
+unirtos-cli env-setup
+```
+
+CLI 会根据 Demo 的 `env_config.json` 下载 SDK 1.0.7 和本组件 0.1.0。组件默认位于 `C:\Users\<用户名>\.unirtos\libraries\unirtos-quecthing\v0.1.0`。
+
+打开 Demo 的 `config/quecthing_config.h`，填写产品的 PK、PS；将 `config/eg800z_sensor.json` 导入并发布到对应云端产品。随后在 Demo 目录执行：
+
+```powershell
+unirtos-cli build
+```
+
+固件位于 `qos_build/release/quecthing_quecaudio_gnss_demo/at_command.hbinpkg`。硬件连接、云端创建产品和烧录验证见 [Demo 中文说明](https://github.com/UniRTOS/unirtos-quecthing-demo/blob/main/README.zh.md)。直接运行或修改 Demo 时，组件依赖和 CMake 链接已经配置好，无需再添加。
 
 ## 工程目录
 
