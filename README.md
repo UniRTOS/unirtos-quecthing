@@ -23,7 +23,7 @@ Open `env_config.json` in your application's root directory. Confirm that the ta
     "list": [
       {
         "name": "unirtos-quecthing",
-        "version": "0.1.0"
+        "version": "1.0.0"
       }
     ]
   }
@@ -71,12 +71,12 @@ Build from your application directory with `unirtos-cli build`. After changing S
 Install the development environment following the [UniRTOS Quick Start](https://www.quectel.com.cn/unirtos/docs?docs_page=%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.html). Open PowerShell in the directory where you want to store the project and run:
 
 ```powershell
-unirtos-cli new -r unirtos-quecthing-demo -v 0.1.0
-cd unirtos-quecthing-demo-0.1.0
+unirtos-cli new -r unirtos-quecthing-demo -v 1.0.0
+cd unirtos-quecthing-demo-1.0.0
 unirtos-cli env-setup
 ```
 
-The CLI downloads SDK 1.0.7 and component 0.1.0 according to the demo's `env_config.json`. The component's default location is `C:\Users\<username>\.unirtos\libraries\unirtos-quecthing\v0.1.0`.
+The CLI downloads SDK 1.0.7 and component 1.0.0 according to the demo's `env_config.json`. The component's default location is `C:\Users\<username>\.unirtos\libraries\unirtos-quecthing\v1.0.0`.
 
 Open `config/quecthing_config.h` in the demo and enter your Product Key and Product Secret. Import and publish `config/eg800z_sensor.json` for the same cloud product. Then run from the demo directory:
 

@@ -23,7 +23,7 @@
     "list": [
       {
         "name": "unirtos-quecthing",
-        "version": "0.1.0"
+        "version": "1.0.0"
       }
     ]
   }
@@ -71,12 +71,12 @@ target_link_libraries(my_app PRIVATE unirtos-quecthing)
 按 [UniRTOS 快速上手](https://www.quectel.com.cn/unirtos/docs?docs_page=%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.html) 安装开发环境。在存放工程的文件夹打开 PowerShell，执行：
 
 ```powershell
-unirtos-cli new -r unirtos-quecthing-demo -v 0.1.0
-cd unirtos-quecthing-demo-0.1.0
+unirtos-cli new -r unirtos-quecthing-demo -v 1.0.0
+cd unirtos-quecthing-demo-1.0.0
 unirtos-cli env-setup
 ```
 
-CLI 会根据 Demo 的 `env_config.json` 下载 SDK 1.0.7 和本组件 0.1.0。组件默认位于 `C:\Users\<用户名>\.unirtos\libraries\unirtos-quecthing\v0.1.0`。
+CLI 会根据 Demo 的 `env_config.json` 下载 SDK 1.0.7 和本组件 1.0.0。组件默认位于 `C:\Users\<用户名>\.unirtos\libraries\unirtos-quecthing\v1.0.0`。
 
 打开 Demo 的 `config/quecthing_config.h`，填写产品的 PK、PS；将 `config/eg800z_sensor.json` 导入并发布到对应云端产品。随后在 Demo 目录执行：
 
