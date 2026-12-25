@@ -1,7 +1,11 @@
-#include "quec_debug.h"
-#include "qosa_datacall.h"
 #include "qosa_sys.h"
 #include "qosa_log.h"
+
+#if !defined(CONFIG_QOSA_BK7258_PLATFORM_FUNC)
+#include "quec_debug.h"
+#include "qosa_datacall.h"
+#endif
+#include "unirtos_app_init_registry.h"
 
 static qosa_task_t g_quecthing_demo_task = QOSA_NULL;
 
@@ -37,3 +41,4 @@ void quecthing_demo_init(void)
             QOSA_NULL);
     }
 }
+UNIRTOS_APP_EXPORT(320, "qthing_demo", quecthing_demo_init);

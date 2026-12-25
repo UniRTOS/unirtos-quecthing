@@ -1,7 +1,10 @@
 #ifndef __QIOT_API_H__
 #define __QIOT_API_H__
-#include "qhal_types.h"
 
+#if defined(CONFIG_QOSA_BK7258_PLATFORM_FUNC)
+#include "qthsdk.h"
+#else
+#include "qhal_types.h"
 enum
 {
     QIOT_ATEVENT_TYPE_AUTH = 1,      /* Bootstrap Authentication Event */
@@ -1214,5 +1217,6 @@ char *Ql_iotDBindScrtGet(void);
  * @retval True:Successful execution; False: Failed execution
  ***************************************************************************/
 qbool Qth_DBindsecretSet(const char *bindsecret);
+#endif
 #endif /*QTH_ENABLE_BINDSECRET*/
 #endif /*__QIOT_API_H__ */

@@ -6,7 +6,14 @@
  * @other:
  ***************************************************************************/
 #define __QTH_OPENAPI__
+#include "qosa_sys.h"
+#include "qosa_def.h"
+#include "qosa_log.h"
+#if defined(CONFIG_QOSA_BK7258_PLATFORM_FUNC)
+#include "include/Ql_iotApi.h"
+#else
 #include "Ql_iotApi.h"
+#endif
 #define QTH_DEMO_DEFAULT_MQTT_URL "mqtts://iot-south.quectelcn.com:8883"
 #ifndef QIOT_MQTT_REGISTER_URL
 #define QIOT_MQTT_REGISTER_URL QTH_DEMO_DEFAULT_MQTT_URL
@@ -23,6 +30,53 @@
 #define QIOT_MCU_COMPONENT_NO "MCU"
 #define QIOT_MCU_VERSION "1"
 
+#if defined(CONFIG_QOSA_BK7258_PLATFORM_FUNC)
+#define QOS_LOG_TAG LOG_TAG_DEMO
+#define  QTHING_IOT_PRODUCT_KEY     "p11v5a"//"p11vru"
+#define  QTHING_IOT_PRODUCT_SECRET   "Mm9jeVBVR2xyOGU1"//"dFZCakttTVpZSWFE"
+// #if defined(QTHING_IOT_PRODUCT_KEY) != defined(QTHING_IOT_PRODUCT_SECRET)
+// #error "Define both QTHING_IOT_PRODUCT_KEY and QTHING_IOT_PRODUCT_SECRET"
+// #endif
+
+
+#ifndef QTHING_IOT_USE_PLAIN_MQTT
+#define QTHING_IOT_USE_PLAIN_MQTT 1
+#endif
+
+
+static void qthing_iot_event_cb(Qth_devEvent_e event, oprt_ret result)
+{
+    switch (event)
+    {
+    case QTH_DEV_EVENT_WIFI_CONFIG:
+        QLOGI("QThing Wi-Fi provisioning event: %d\n", result);
+        break;
+    case QTH_DEV_EVENT_WIFI_CONNECT:
+        if (result == OPRT_OK)
+        {
+            QLOGI("QThing Wi-Fi connected\n");
+        }
+        else
+        {
+            QLOGE("QThing Wi-Fi connection failed: %d\n", result);
+        }
+        break;
+    case QTH_DEV_EVENT_DMP_CONNECT:
+        if (result == OPRT_OK)
+        {
+            QLOGI("QThing IoT cloud online\n");
+        }
+        else
+        {
+            QLOGE("QThing IoT cloud connection error: %d\n", result);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+#else
 /**************************************************************************
  * @brief 物模型数据遍历
  * @param []
@@ -478,7 +532,7 @@ static void Ql_iotOtaTaskPlanCB(Qth_otaPlan_t *planInfo, quint16_t count)
     Ql_iotCmdOtaAction(1);
 }
 #endif/*QTH_ENABLE_OTAPLANCB*/
-
+#endif
 /**************************************************************************
  * @brief 程序初始化入口
  * @param []
@@ -486,6 +540,46 @@ static void Ql_iotOtaTaskPlanCB(Qth_otaPlan_t *planInfo, quint16_t count)
  ***************************************************************************/
 void qthsdk_main(void)
 {
+    
+#if defined(CONFIG_QOSA_BK7258_PLATFORM_FUNC)
+    Qth_eventCb_t callbacks = {0};
+    oprt_ret ret = Qth_devInit();
+    if (ret != OPRT_OK)
+    {
+        QLOGE("QThing SDK init failed: %d\n", ret);
+        return;
+    }
+
+    ret = Qth_configSetProductInfo(QTHING_IOT_PRODUCT_KEY, QTHING_IOT_PRODUCT_SECRET);
+    if (ret != OPRT_OK)
+    {
+        QLOGE("QThing product configuration failed: %d\n", ret);
+        return;
+    }
+    callbacks.devEventCb = qthing_iot_event_cb;
+    ret = Qth_configSetEventCb(callbacks);
+    if (ret != OPRT_OK)
+    {
+        QLOGE("QThing event registration failed: %d\n", ret);
+        return;
+    }
+#if QTHING_IOT_USE_PLAIN_MQTT
+    /* libqthsdk.a was built against mbedtls headers that do not match this platform
+       (sizeof(mbedtls_x509_crt) 340 vs 404): the TLS path overruns its heap block. */
+    ret = Qth_configSetServer(QTH_DEFAULT_SERVERURL, QTH_DEFAULT_SERVERIP);
+    if (ret != OPRT_OK)
+    {
+        QLOGE("QThing server configuration failed: %d\n", ret);
+        return;
+    }
+#endif
+    Qth_configSetWifiInfo("cbq666","12345678", 0);
+    ret = Qth_devStart();
+    if (ret != OPRT_OK)
+    {
+        QLOGE("QThing cloud startup failed: %d\n", ret);
+    }
+#else
     const char *server_url = QIOT_MQTT_REGISTER_URL;
     if (server_url == NULL || server_url[0] == '\0')
     {
@@ -506,6 +600,8 @@ void qthsdk_main(void)
     Ql_iotConfigSetAppVersion("app");
     /* 注册事件回调函数 */
     Ql_iotConfigSetEventCB(Ql_iotEventCB);
+
+
 #if (1 == QTH_ENABLE_GATEWAY)
     Ql_iotConfigSetSubDevEventCB(Ql_iotSubEventCB);
 #endif/*QTH_ENABLE_GATEWAY */
@@ -542,4 +638,5 @@ void qthsdk_main(void)
     {
         printf("QuecThing demo: Ql_iotConfigSetConnmode failed\r\n");
     }
+#endif
 }

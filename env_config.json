@@ -1,0 +1,12 @@
+{
+  "unirtos_root": "",
+  "build": {
+    "module": "FCM665D"
+  },
+  "sdk": {
+    "version": "1.0.6"
+  },
+  "libraries": {
+    "list": []
+  }
+}
